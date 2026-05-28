@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labyrinth VR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Loading Screen ── -->
+  <div id="loading-screen">
+    <div id="loading-content">
+      <h1 id="loading-title">LABYRINTH</h1>
+      <div id="loading-bar-container">
+        <div id="loading-bar"></div>
+      </div>
+      <p id="loading-text">Cargando recursos...</p>
+    </div>
+  </div>
+
+  <!-- ── HUD Desktop ── -->
+  <div id="hud" style="display:none;">
+    <div id="hud-code">
+      <span>CÓDIGO: </span><span id="hud-code-value">????</span>
+    </div>
+    <div id="hud-hint"></div>
+  </div>
+
+  <!-- ── Crosshair Desktop ── -->
+  <div id="crosshair">+</div>
+
+  <!-- ── Canvas Three.js ── -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Three.js desde CDN (ES Module) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three":                "https://cdn.jsdelivr.net/npm/three@0.167.1/build/three.module.js",
+      "three/addons/":        "https://cdn.jsdelivr.net/npm/three@0.167.1/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

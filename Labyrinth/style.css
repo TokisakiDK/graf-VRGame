@@ -1,0 +1,165 @@
+/* ═══════════════════════════════════════════════
+   LABYRINTH VR — style.css
+   ═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --neon:   #00ffe7;
+  --neon2:  #ff00c8;
+  --dark:   #050a0e;
+  --mid:    #0d1f2d;
+  --glass:  rgba(0, 255, 231, 0.08);
+  --border: rgba(0, 255, 231, 0.25);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--dark);
+  overflow: hidden;
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--neon);
+}
+
+/* ── Canvas ── */
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* ── Loading Screen ── */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.8s ease;
+}
+
+#loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading-content {
+  text-align: center;
+  width: min(480px, 90vw);
+}
+
+#loading-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: var(--neon);
+  text-shadow:
+    0 0 20px var(--neon),
+    0 0 60px var(--neon),
+    0 0 120px var(--neon2);
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+  margin-bottom: 3rem;
+}
+
+@keyframes pulse-glow {
+  from { text-shadow: 0 0 20px var(--neon), 0 0 60px var(--neon); }
+  to   { text-shadow: 0 0 30px var(--neon), 0 0 90px var(--neon), 0 0 150px var(--neon2); }
+}
+
+#loading-bar-container {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+}
+
+#loading-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--neon), var(--neon2));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 12px var(--neon);
+}
+
+#loading-text {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: rgba(0,255,231,0.6);
+}
+
+/* ── HUD Desktop ── */
+#hud {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.6rem;
+  border-radius: 4px;
+  text-align: center;
+  letter-spacing: 0.12em;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(0,255,231,0.15);
+}
+
+#hud-code-value {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--neon2);
+  text-shadow: 0 0 10px var(--neon2);
+  letter-spacing: 0.3em;
+}
+
+#hud-hint {
+  font-size: 0.75rem;
+  color: rgba(0,255,231,0.55);
+  margin-top: 0.3rem;
+  letter-spacing: 0.1em;
+  min-height: 1em;
+}
+
+/* ── Crosshair ── */
+#crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  font-size: 1.4rem;
+  color: rgba(0,255,231,0.7);
+  pointer-events: none;
+  text-shadow: 0 0 6px var(--neon);
+  user-select: none;
+}
+
+/* ── VR Button override ── */
+#VRButton {
+  font-family: 'Orbitron', sans-serif !important;
+  letter-spacing: 0.1em !important;
+  background: var(--glass) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--neon) !important;
+  border-radius: 4px !important;
+  backdrop-filter: blur(8px) !important;
+  transition: all 0.2s ease !important;
+}
+#VRButton:hover {
+  background: rgba(0,255,231,0.18) !important;
+  box-shadow: 0 0 20px rgba(0,255,231,0.4) !important;
+}
